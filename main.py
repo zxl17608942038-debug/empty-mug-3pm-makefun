@@ -17,8 +17,10 @@ LIMIT = 160
 def main() -> None:
     if "\n" in LINE or not LINE.strip():
         raise ValueError("entry must be a single non-empty line")
-    if "3pm" not in LINE.lower():
-        raise ValueError("the text must land at 3pm")
+    if "3pm" not in LINE.lower() or "refill" not in LINE.lower():
+        raise ValueError("the 3pm text must actually beg for a refill")
+    if LINE != LINE.strip() or "  " in LINE:
+        raise ValueError("text must be unpadded with single spaces")
     if len(LINE) > LIMIT:
         raise ValueError(f"entry is {len(LINE)} chars, limit is {LIMIT}")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
